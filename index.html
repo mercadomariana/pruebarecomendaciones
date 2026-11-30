@@ -17,7 +17,7 @@ h2{font-size:1.25rem;margin:0 0 12px}
 p.lead{color:var(--muted);margin:0 0 22px;max-width:60ch}
 button,select,input,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--primary-dark);outline-offset:2px}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px;max-width:520px}
+.tabs{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:20px}
 .tab{padding:14px 8px;border:2px solid var(--primary);background:var(--card);color:var(--primary-dark);border-radius:12px;font-weight:700;cursor:pointer}
 .tab[aria-selected=true]{background:var(--primary);color:#fff}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
@@ -40,8 +40,11 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 #lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-wrap:anywhere}
 .badge{display:inline-block;padding:2px 12px;border-radius:999px;font-size:.9rem;font-weight:700}
-.badge.colegio{background:var(--colegio-bg);color:var(--primary-dark)}
+.badge.escuela{background:var(--colegio-bg);color:var(--primary-dark)}
 .badge.actividad{background:var(--secondary-soft);color:var(--secondary-ink)}
+.badge.colonia{background:#DFF1E6;color:#1F5C3A}
+.badge.prelaboral{background:#EBE4F5;color:#4B3480}
+.badge.universidad{background:#FBE4D8;color:#7A3512}
 .card h3{margin:8px 0 4px;font-size:1.2rem}
 .meta{color:var(--muted);margin:0 0 8px}
 .card p{margin:8px 0 0}
@@ -51,8 +54,12 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 .msg.ok{background:#E3F2E9;color:#2E6B4A}
 .msg.err{background:#FBE5E5;color:var(--err)}
 [hidden]{display:none!important}
-#v-sub .panel{max-width:640px;margin-left:auto;margin-right:auto}
+.invalid{border-color:var(--err)!important}
+.err-inline{margin:6px 0 0;color:var(--err);font-weight:700;font-size:.95rem}
 #logodomus{max-width: 30%; min-width: 30%; margin-bottom: 5%;}
+@media (min-width:600px){
+  .tabs{grid-template-columns:1fr 1fr;max-width:520px}
+}
 @media (min-width:760px){
   .panel{padding:22px}
 }
@@ -67,7 +74,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
     </header>
 
   <h1>Recomendaciones entre familias</h1>
-  <p class="lead">Colegios y actividades que les sirvieron a otras familias de niños y niñas neurodivergentes. Podés buscar o compartir la tuya.</p>
+  <p class="lead">Escuelas, colonias, actividades y universidades que les sirvieron a otras familias de niños, niñas y jóvenes neurodivergentes. Podés buscar o compartir la tuya.</p>
 
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" id="t-ver" aria-selected="true">Ver recomendaciones</button>
@@ -80,11 +87,12 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
       <h2>¿Qué estás buscando?</h2>
       <div><div class="chips" id="chips">
         <button class="chip" data-tipo="todos" aria-pressed="true">Todo</button>
-        <button class="chip" data-tipo="colegio" aria-pressed="false">Colegios</button>
-        <button class="chip" data-tipo="actividad" aria-pressed="false">Actividades</button>
+        <button class="chip" data-tipo="escuela" aria-pressed="false">Escuela</button>
+        <button class="chip" data-tipo="actividad" aria-pressed="false">Actividad artística o recreativa</button>
+        <button class="chip" data-tipo="colonia" aria-pressed="false">Colonia</button>
+        <button class="chip" data-tipo="prelaboral" aria-pressed="false">Actividad pre laboral</button>
+        <button class="chip" data-tipo="universidad" aria-pressed="false">Universidad</button>
       </div></div>
-      <div><label for="f-edad">Edad del niño o niña <span class="hint">Opcional</span></label>
-      <select id="f-edad"><option value="">Todas las edades</option></select></div>
       </div>
     </div>
     <p id="count" class="meta" aria-live="polite"></p>
@@ -94,40 +102,31 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
   <section id="v-sub" hidden>
     <div class="panel">
       <h2>Contanos tu recomendación</h2>
+      <p class="meta">Todos los campos son obligatorios, salvo los que dicen "Opcional".</p>
       <fieldset>
         <legend>¿Qué querés recomendar?</legend>
-        <label class="opt"><input type="radio" name="tipo" value="colegio"> Un colegio</label>
-        <label class="opt"><input type="radio" name="tipo" value="actividad"> Una actividad fuera del colegio</label>
+        <label class="opt"><input type="radio" name="tipo" value="escuela" required> Escuela</label>
+        <label class="opt"><input type="radio" name="tipo" value="actividad" required> Actividad artística o recreativa</label>
+        <label class="opt"><input type="radio" name="tipo" value="colonia" required> Colonia</label>
+        <label class="opt"><input type="radio" name="tipo" value="prelaboral" required> Actividad pre laboral</label>
+        <label class="opt"><input type="radio" name="tipo" value="universidad" required> Universidad</label>
       </fieldset>
 
       <label for="nombre">Nombre</label>
-      <input type="text" id="nombre" maxlength="120" autocomplete="off">
+      <input type="text" id="nombre" maxlength="120" required autocomplete="off">
 
-      <div class="row">
-        <div><label for="emin">Edad desde</label><input type="number" id="emin" min="0" max="25" inputmode="numeric"></div>
-        <div><label for="emax">Edad hasta</label><input type="number" id="emax" min="0" max="25" inputmode="numeric"></div>
-      </div>
-
-      <fieldset id="g-niveles" hidden>
+            <fieldset id="g-niveles" hidden>
         <legend>¿Qué niveles tiene? <span class="hint">Marcá todos los que apliquen</span></legend>
         <label class="opt"><input type="checkbox" name="nivel" value="Inicial / Preescolar"> Inicial / Preescolar</label>
         <label class="opt"><input type="checkbox" name="nivel" value="Primaria"> Primaria</label>
         <label class="opt"><input type="checkbox" name="nivel" value="Secundaria / Bachillerato"> Secundaria / Bachillerato</label>
       </fieldset>
 
-      <div id="g-cat" hidden>
-        <label for="categoria">¿Qué tipo de actividad es?</label>
-        <select id="categoria">
-          <option>Arte</option><option>Música</option><option>Deporte</option>
-          <option>Juego y vida social</option><option>Terapia o apoyo</option><option>Otra</option>
-        </select>
-      </div>
-
       <label for="zona">Ciudad o zona <span class="hint">Opcional</span></label>
       <input type="text" id="zona" maxlength="80" autocomplete="off">
 
       <label for="comentario">¿Por qué lo recomendás? <span class="hint">Contá qué ayudó a tu hijo o hija</span></label>
-      <textarea id="comentario" maxlength="1000"></textarea>
+      <textarea id="comentario" maxlength="1000" required></textarea>
 
       <label for="contacto">Web, teléfono o Instagram <span class="hint">Opcional</span></label>
       <input type="text" id="contacto" maxlength="200" autocomplete="off">
@@ -140,11 +139,10 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 
 <script>
 // PEGÁ ACÁ la URL de tu app web de Apps Script (la que termina en /exec)
-const API_URL = 'https://script.google.com/macros/s/AKfycby2cIXVI7Z58hrz8vavCmCarXCk8f0rIZSZgPpnDVexw1iyClbYu2knPtjkGjiHJsmE/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbxaBpZMP7K5Xarn0aIukCdXa_bofuy4_npWEd5RtMN9Et4ThDMHad1kQY6eZJWUl1UG/exec';
 const $ = id => document.getElementById(id);
 let datos = [], tipoSel = 'todos';
-
-for (let i = 2; i <= 18; i++) { const o = document.createElement('option'); o.value = i; o.textContent = i + ' años'; $('f-edad').appendChild(o); }
+const TIPOS = { escuela: 'Escuela', actividad: 'Actividad artística o recreativa', colonia: 'Colonia', prelaboral: 'Actividad pre laboral', universidad: 'Universidad' };
 
 function vista(ver) {
   $('v-ver').hidden = !ver; $('v-sub').hidden = ver;
@@ -159,28 +157,24 @@ document.querySelectorAll('#chips .chip').forEach(c => c.onclick = () => {
   document.querySelectorAll('#chips .chip').forEach(x => x.setAttribute('aria-pressed', x === c));
   pintar();
 });
-$('f-edad').onchange = pintar;
 
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
 
 function pintar() {
-  const edad = Number($('f-edad').value);
-  const lista = datos.filter(d => (tipoSel === 'todos' || d.tipo === tipoSel) &&
-    (!edad || (Number(d.edadMin) <= edad && edad <= Number(d.edadMax))));
+  const lista = datos.filter(d => tipoSel === 'todos' || d.tipo === tipoSel);
   const box = $('lista'); box.replaceChildren();
   $('count').textContent = lista.length === 1 ? '1 recomendación' : lista.length + ' recomendaciones';
   if (!lista.length) {
-    const e = el('div', 'empty', datos.length ? 'No hay recomendaciones con estos filtros. Probá con otra edad o con "Todo".' : 'Todavía no hay recomendaciones. Podés ser la primera familia en compartir una.');
+    const e = el('div', 'empty', datos.length ? 'No hay recomendaciones en esta categoría todavía.' : 'Todavía no hay recomendaciones. Podés ser la primera familia en compartir una.');
     box.appendChild(e); return;
   }
   lista.forEach(d => {
     const c = el('article', 'card');
-    c.appendChild(el('span', 'badge ' + d.tipo, d.tipo === 'colegio' ? 'Colegio' : 'Actividad'));
+    c.appendChild(el('span', 'badge ' + d.tipo, TIPOS[d.tipo] || d.tipo));
     c.appendChild(el('h3', '', d.nombre));
-    const partes = [`Edades: ${d.edadMin} a ${d.edadMax} años`];
+    const partes = [];
     if (d.niveles) partes.push('Niveles: ' + d.niveles);
-    if (d.categoria) partes.push(d.categoria);
-    if (d.zona) partes.push('Zona: ' + d.zona);
+        if (d.zona) partes.push('Zona: ' + d.zona);
     partes.forEach(p => c.appendChild(el('p', 'meta', p)));
     c.appendChild(el('p', '', d.comentario));
     if (d.contacto) c.appendChild(el('p', 'meta', 'Contacto: ' + d.contacto));
@@ -192,13 +186,12 @@ function cargar() {
   $('lista').replaceChildren(el('div', 'empty', 'Cargando…'));
   fetch(API_URL)
     .then(r => r.json())
-    .then(r => { if (!r.ok) throw new Error(r.error); datos = r.data; pintar(); })
+    .then(r => { if (!r.ok) throw new Error(r.error); datos = r.data.map(d => d.tipo === 'colegio' ? { ...d, tipo: 'escuela' } : d); pintar(); })
     .catch(() => { $('lista').replaceChildren(el('div', 'msg err', 'No pudimos cargar las recomendaciones. Recargá la página.')); });
 }
 
 document.querySelectorAll('input[name=tipo]').forEach(r => r.onchange = () => {
-  const col = r.value === 'colegio';
-  $('g-niveles').hidden = !col; $('g-cat').hidden = col;
+  $('g-niveles').hidden = r.value !== 'escuela';
 });
 
 function aviso(txt, ok) { const m = $('msg'); m.hidden = false; m.className = 'msg ' + (ok ? 'ok' : 'err'); m.textContent = txt; }
@@ -206,16 +199,26 @@ function aviso(txt, ok) { const m = $('msg'); m.hidden = false; m.className = 'm
 $('enviar').onclick = () => {
   const tipo = (document.querySelector('input[name=tipo]:checked') || {}).value;
   const d = {
-    tipo, nombre: $('nombre').value, edadMin: $('emin').value, edadMax: $('emax').value,
+    tipo, nombre: $('nombre').value,
     niveles: [...document.querySelectorAll('input[name=nivel]:checked')].map(x => x.value),
-    categoria: $('categoria').value, zona: $('zona').value,
+    zona: $('zona').value,
     comentario: $('comentario').value, contacto: $('contacto').value
   };
-  if (!tipo) return aviso('Elegí si es un colegio o una actividad.', false);
-  if (!d.nombre.trim()) return aviso('Falta el nombre.', false);
-  if (d.edadMin === '' || d.edadMax === '' || Number(d.edadMin) > Number(d.edadMax)) return aviso('Revisá las edades: "desde" no puede ser mayor que "hasta".', false);
-  if (tipo === 'colegio' && !d.niveles.length) return aviso('Marcá al menos un nivel.', false);
-  if (!d.comentario.trim()) return aviso('Contanos por qué lo recomendás.', false);
+  document.querySelectorAll('.invalid').forEach(x => x.classList.remove('invalid'));
+  document.querySelectorAll('.err-inline').forEach(x => x.remove());
+  $('msg').hidden = true;
+  const fail = (msg, campo, anchor) => {
+    const p = el('p', 'err-inline', msg); p.setAttribute('role', 'alert');
+    (anchor || campo).insertAdjacentElement('afterend', p);
+    if (campo.type !== 'radio' && campo.type !== 'checkbox') campo.classList.add('invalid');
+    campo.focus(); p.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  };
+  const radios = document.querySelectorAll('input[name=tipo]');
+  const checks = document.querySelectorAll('input[name=nivel]');
+  if (!tipo) return fail('Elegí qué querés recomendar.', radios[0], radios[radios.length - 1].closest('label'));
+  if (!d.nombre.trim()) return fail('Falta el nombre.', $('nombre'));
+  if (tipo === 'escuela' && !d.niveles.length) return fail('Marcá al menos un nivel.', checks[0], checks[checks.length - 1].closest('label'));
+  if (!d.comentario.trim()) return fail('Contanos por qué lo recomendás.', $('comentario'));
 
   const b = $('enviar'); b.disabled = true; b.textContent = 'Enviando…';
   const reset = () => { b.disabled = false; b.textContent = 'Enviar recomendación'; };
@@ -226,7 +229,7 @@ $('enviar').onclick = () => {
       reset();
       document.querySelectorAll('#v-sub input[type=text],#v-sub input[type=number],#v-sub textarea').forEach(i => i.value = '');
       document.querySelectorAll('#v-sub input[type=radio],#v-sub input[type=checkbox]').forEach(i => i.checked = false);
-      $('g-niveles').hidden = true; $('g-cat').hidden = true; $('msg').hidden = true;
+      $('g-niveles').hidden = true; $('msg').hidden = true;
       vista(true); cargar();
     })
     .catch(e => { reset(); aviso(e.message || 'No se pudo enviar. Probá de nuevo.', false); });
