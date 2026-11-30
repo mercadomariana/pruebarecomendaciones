@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>
+/* TIPOGRAFÍA: Creato Display no está en Google Fonts. Pegá acá tus archivos (ver instrucciones). */
+@font-face{font-family:'Creato Display';font-weight:400;font-display:swap;src:local('Creato Display'),local('CreatoDisplay-Regular') /*, url(data:font/woff2;base64,PEGAR_REGULAR) format('woff2')*/}
+@font-face{font-family:'Creato Display';font-weight:700;font-display:swap;src:local('Creato Display Bold'),local('CreatoDisplay-Bold') /*, url(data:font/woff2;base64,PEGAR_BOLD) format('woff2')*/}
+:root{--bg:#F4F8FB;--card:#fff;--ink:#16242E;--muted:#4A5A66;--line:#C8D7E2;--primary:#0E74BB;--primary-dark:#0A5A92;--secondary:#FAE54A;--secondary-soft:#FEF6B8;--secondary-ink:#5C4B00;--colegio-bg:#DCEBF6;--err:#A32D2D}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:clamp(17px,1.2vw + 14px,19px)/1.6 'Creato Display',system-ui,-apple-system,'Segoe UI',sans-serif}
+main{max-width:1000px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:clamp(1.5rem,3vw + .8rem,2.2rem);line-height:1.2;margin:0 0 8px;color:var(--primary-dark)}
+h2{font-size:1.25rem;margin:0 0 12px}
+p.lead{color:var(--muted);margin:0 0 22px;max-width:60ch}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--primary-dark);outline-offset:2px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px;max-width:520px}
+.tab{padding:14px 8px;border:2px solid var(--primary);background:var(--card);color:var(--primary-dark);border-radius:12px;font-weight:700;cursor:pointer}
+.tab[aria-selected=true]{background:var(--primary);color:#fff}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+.filtros{display:flex;flex-direction:column;gap:4px}
+.filtros select{max-width:360px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.chip{padding:10px 18px;border:2px solid var(--line);background:var(--card);border-radius:999px;cursor:pointer}
+.chip[aria-pressed=true]{border-color:var(--primary);background:var(--secondary);color:var(--ink);font-weight:700}
+label,legend{display:block;font-weight:700;margin:16px 0 4px;padding:0}
+.hint{display:block;font-weight:400;color:var(--muted);font-size:.9rem}
+input[type=text],input[type=number],select,textarea{width:100%;padding:12px;border:2px solid var(--line);border-radius:10px;background:#fff}
+textarea{min-height:110px;resize:vertical}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+.opt{display:flex;align-items:center;gap:10px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;margin-top:8px;font-weight:400;cursor:pointer}
+.opt input{width:22px;height:22px;margin:0;accent-color:var(--primary);flex:none}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.send{margin-top:24px;width:100%;padding:16px;border:0;border-radius:12px;background:var(--primary);color:#fff;font-weight:700;cursor:pointer}
+.send:hover{background:var(--primary-dark)}
+.send:disabled{opacity:.6;cursor:wait}
+#lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-wrap:anywhere}
+.badge{display:inline-block;padding:2px 12px;border-radius:999px;font-size:.9rem;font-weight:700}
+.badge.colegio{background:var(--colegio-bg);color:var(--primary-dark)}
+.badge.actividad{background:var(--secondary-soft);color:var(--secondary-ink)}
+.card h3{margin:8px 0 4px;font-size:1.2rem}
+.meta{color:var(--muted);margin:0 0 8px}
+.card p{margin:8px 0 0}
+.empty,.msg{padding:16px;border-radius:12px}
+.empty{background:var(--card);border:1px dashed var(--line);text-align:center;grid-column:1/-1}
+.msg{margin-top:16px}
+.msg.ok{background:#E3F2E9;color:#2E6B4A}
+.msg.err{background:#FBE5E5;color:var(--err)}
+[hidden]{display:none!important}
+#v-sub .panel{max-width:640px;margin-left:auto;margin-right:auto}
+#logodomus{max-width: 30%; min-width: 30%; margin-bottom: 5%;}
+@media (min-width:760px){
+  .panel{padding:22px}
+}
+@media (max-width:380px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body><script></script>
+<main>
+
+    <header style="display: flex; justify-content: center; align-items: center;">
+        <img src="./NuevoLogoDomus.png" alt="Logo Domus" id="logodomus">
+    </header>
+
+  <h1>Recomendaciones entre familias</h1>
+  <p class="lead">Colegios y actividades que les sirvieron a otras familias de niños y niñas neurodivergentes. Podés buscar o compartir la tuya.</p>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="t-ver" aria-selected="true">Ver recomendaciones</button>
+    <button class="tab" role="tab" id="t-sub" aria-selected="false">Recomendar uno</button>
+  </div>
+
+  <section id="v-ver">
+    <div class="panel">
+      <div class="filtros">
+      <h2>¿Qué estás buscando?</h2>
+      <div><div class="chips" id="chips">
+        <button class="chip" data-tipo="todos" aria-pressed="true">Todo</button>
+        <button class="chip" data-tipo="colegio" aria-pressed="false">Colegios</button>
+        <button class="chip" data-tipo="actividad" aria-pressed="false">Actividades</button>
+      </div></div>
+      <div><label for="f-edad">Edad del niño o niña <span class="hint">Opcional</span></label>
+      <select id="f-edad"><option value="">Todas las edades</option></select></div>
+      </div>
+    </div>
+    <p id="count" class="meta" aria-live="polite"></p>
+    <div id="lista"></div>
+  </section>
+
+  <section id="v-sub" hidden>
+    <div class="panel">
+      <h2>Contanos tu recomendación</h2>
+      <fieldset>
+        <legend>¿Qué querés recomendar?</legend>
+        <label class="opt"><input type="radio" name="tipo" value="colegio"> Un colegio</label>
+        <label class="opt"><input type="radio" name="tipo" value="actividad"> Una actividad fuera del colegio</label>
+      </fieldset>
+
+      <label for="nombre">Nombre</label>
+      <input type="text" id="nombre" maxlength="120" autocomplete="off">
+
+      <div class="row">
+        <div><label for="emin">Edad desde</label><input type="number" id="emin" min="0" max="25" inputmode="numeric"></div>
+        <div><label for="emax">Edad hasta</label><input type="number" id="emax" min="0" max="25" inputmode="numeric"></div>
+      </div>
+
+      <fieldset id="g-niveles" hidden>
+        <legend>¿Qué niveles tiene? <span class="hint">Marcá todos los que apliquen</span></legend>
+        <label class="opt"><input type="checkbox" name="nivel" value="Inicial / Preescolar"> Inicial / Preescolar</label>
+        <label class="opt"><input type="checkbox" name="nivel" value="Primaria"> Primaria</label>
+        <label class="opt"><input type="checkbox" name="nivel" value="Secundaria / Bachillerato"> Secundaria / Bachillerato</label>
+      </fieldset>
+
+      <div id="g-cat" hidden>
+        <label for="categoria">¿Qué tipo de actividad es?</label>
+        <select id="categoria">
+          <option>Arte</option><option>Música</option><option>Deporte</option>
+          <option>Juego y vida social</option><option>Terapia o apoyo</option><option>Otra</option>
+        </select>
+      </div>
+
+      <label for="zona">Ciudad o zona <span class="hint">Opcional</span></label>
+      <input type="text" id="zona" maxlength="80" autocomplete="off">
+
+      <label for="comentario">¿Por qué lo recomendás? <span class="hint">Contá qué ayudó a tu hijo o hija</span></label>
+      <textarea id="comentario" maxlength="1000"></textarea>
+
+      <label for="contacto">Web, teléfono o Instagram <span class="hint">Opcional</span></label>
+      <input type="text" id="contacto" maxlength="200" autocomplete="off">
+
+      <div id="msg" role="status" aria-live="polite" hidden></div>
+      <button class="send" id="enviar">Enviar recomendación</button>
+    </div>
+  </section>
+</main>
+
+<script>
+// PEGÁ ACÁ la URL de tu app web de Apps Script (la que termina en /exec)
+const API_URL = 'https://script.google.com/macros/s/AKfycby2cIXVI7Z58hrz8vavCmCarXCk8f0rIZSZgPpnDVexw1iyClbYu2knPtjkGjiHJsmE/exec';
+const $ = id => document.getElementById(id);
+let datos = [], tipoSel = 'todos';
+
+for (let i = 2; i <= 18; i++) { const o = document.createElement('option'); o.value = i; o.textContent = i + ' años'; $('f-edad').appendChild(o); }
+
+function vista(ver) {
+  $('v-ver').hidden = !ver; $('v-sub').hidden = ver;
+  $('t-ver').setAttribute('aria-selected', ver); $('t-sub').setAttribute('aria-selected', !ver);
+  window.scrollTo(0, 0);
+}
+$('t-ver').onclick = () => vista(true);
+$('t-sub').onclick = () => vista(false);
+
+document.querySelectorAll('#chips .chip').forEach(c => c.onclick = () => {
+  tipoSel = c.dataset.tipo;
+  document.querySelectorAll('#chips .chip').forEach(x => x.setAttribute('aria-pressed', x === c));
+  pintar();
+});
+$('f-edad').onchange = pintar;
+
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+
+function pintar() {
+  const edad = Number($('f-edad').value);
+  const lista = datos.filter(d => (tipoSel === 'todos' || d.tipo === tipoSel) &&
+    (!edad || (Number(d.edadMin) <= edad && edad <= Number(d.edadMax))));
+  const box = $('lista'); box.replaceChildren();
+  $('count').textContent = lista.length === 1 ? '1 recomendación' : lista.length + ' recomendaciones';
+  if (!lista.length) {
+    const e = el('div', 'empty', datos.length ? 'No hay recomendaciones con estos filtros. Probá con otra edad o con "Todo".' : 'Todavía no hay recomendaciones. Podés ser la primera familia en compartir una.');
+    box.appendChild(e); return;
+  }
+  lista.forEach(d => {
+    const c = el('article', 'card');
+    c.appendChild(el('span', 'badge ' + d.tipo, d.tipo === 'colegio' ? 'Colegio' : 'Actividad'));
+    c.appendChild(el('h3', '', d.nombre));
+    const partes = [`Edades: ${d.edadMin} a ${d.edadMax} años`];
+    if (d.niveles) partes.push('Niveles: ' + d.niveles);
+    if (d.categoria) partes.push(d.categoria);
+    if (d.zona) partes.push('Zona: ' + d.zona);
+    partes.forEach(p => c.appendChild(el('p', 'meta', p)));
+    c.appendChild(el('p', '', d.comentario));
+    if (d.contacto) c.appendChild(el('p', 'meta', 'Contacto: ' + d.contacto));
+    box.appendChild(c);
+  });
+}
+
+function cargar() {
+  $('lista').replaceChildren(el('div', 'empty', 'Cargando…'));
+  fetch(API_URL)
+    .then(r => r.json())
+    .then(r => { if (!r.ok) throw new Error(r.error); datos = r.data; pintar(); })
+    .catch(() => { $('lista').replaceChildren(el('div', 'msg err', 'No pudimos cargar las recomendaciones. Recargá la página.')); });
+}
+
+document.querySelectorAll('input[name=tipo]').forEach(r => r.onchange = () => {
+  const col = r.value === 'colegio';
+  $('g-niveles').hidden = !col; $('g-cat').hidden = col;
+});
+
+function aviso(txt, ok) { const m = $('msg'); m.hidden = false; m.className = 'msg ' + (ok ? 'ok' : 'err'); m.textContent = txt; }
+
+$('enviar').onclick = () => {
+  const tipo = (document.querySelector('input[name=tipo]:checked') || {}).value;
+  const d = {
+    tipo, nombre: $('nombre').value, edadMin: $('emin').value, edadMax: $('emax').value,
+    niveles: [...document.querySelectorAll('input[name=nivel]:checked')].map(x => x.value),
+    categoria: $('categoria').value, zona: $('zona').value,
+    comentario: $('comentario').value, contacto: $('contacto').value
+  };
+  if (!tipo) return aviso('Elegí si es un colegio o una actividad.', false);
+  if (!d.nombre.trim()) return aviso('Falta el nombre.', false);
+  if (d.edadMin === '' || d.edadMax === '' || Number(d.edadMin) > Number(d.edadMax)) return aviso('Revisá las edades: "desde" no puede ser mayor que "hasta".', false);
+  if (tipo === 'colegio' && !d.niveles.length) return aviso('Marcá al menos un nivel.', false);
+  if (!d.comentario.trim()) return aviso('Contanos por qué lo recomendás.', false);
+
+  const b = $('enviar'); b.disabled = true; b.textContent = 'Enviando…';
+  const reset = () => { b.disabled = false; b.textContent = 'Enviar recomendación'; };
+  fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) })
+    .then(r => r.json())
+    .then(r => {
+      if (!r.ok) throw new Error(r.error);
+      reset();
+      document.querySelectorAll('#v-sub input[type=text],#v-sub input[type=number],#v-sub textarea').forEach(i => i.value = '');
+      document.querySelectorAll('#v-sub input[type=radio],#v-sub input[type=checkbox]').forEach(i => i.checked = false);
+      $('g-niveles').hidden = true; $('g-cat').hidden = true; $('msg').hidden = true;
+      vista(true); cargar();
+    })
+    .catch(e => { reset(); aviso(e.message || 'No se pudo enviar. Probá de nuevo.', false); });
+};
+
+cargar();
+</script>
+</body>
+</html>
